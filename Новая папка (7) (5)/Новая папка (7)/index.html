@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="index.js">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+
+            <div class="headeryarm">
+                <h1>
+
+                    Jodugarlar jangi
+
+                </h1>
+
+                <div class="dropdown">
+                    <div id="selected">Naruto</div>
+
+                    <div class="options">
+                        <div class="opt" data-page="page0" data-name="None">None</div>
+                        <div class="opt" data-page="page1" data-name="Madara">🔴Madara</div>
+                        <div class="opt" data-page="page2" data-name="Sasuke">🐍Sasuke</div>
+                        <div class="opt" data-page="page3" data-name="Sakura">🌸Sakura</div>
+                        <div class="opt" data-page="page4" data-name="Kakashi">📖Kakashi</div>
+                    </div>
+                </div>
+
+                <div id="page0" class="page active">None</div>
+                <div id="page1" class="page">Madara</div>
+                <div id="page2" class="page">Sasuke</div>
+                <div id="page3" class="page">Sakura</div>
+                <div id="page4" class="page">Kakashi</div>
+
+                <script>
+                    const selected = document.getElementById("selected");
+                    const options = document.querySelectorAll(".opt");
+
+                    options.forEach(opt => {
+                        opt.addEventListener("click", () => {
+
+                            const page = opt.dataset.page;
+                            const name = opt.dataset.name;
+
+                            // select text o‘zgaradi
+                            selected.innerText = name;
+
+                            // page switch
+                            document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+                            document.getElementById(page).classList.add("active");
+
+                        });
+                    })
+
+                    const optButtons = document.querySelectorAll(".opt");
+
+                    const map = {
+                        Madara: "madaradiv",
+                        Sasuke: "sasukediv",
+                        Sakura: "sakuradiv",
+                        Kakashi: "kakashidiv"
+                    };
+
+                    optButtons.forEach(opt => {
+                        opt.addEventListener("click", () => {
+
+                            const name = opt.dataset.name;
+
+                            document.querySelectorAll("main div").forEach(div => {
+                                div.classList.remove("active");
+                            });
+
+                            if (!map[name]) return;
+
+                            const target = document.querySelector("." + map[name]);
+
+                            if (target) {
+                                target.classList.add("active");
+                            }
+
+                        });
+                    });
+
+                </script>
+
+            </div>
+
+            <div class="headerqoganyarm">
+
+                <label for="button">Registratsiya</label><a
+                    href="https://naruto.fandom.com/wiki/Narutopedia"><button>Kirish</button></a>
+
+
+            </div>
+
+        </header>
+
+
+
+        <main>
+
+
+            <div class="madaradiv">
+                <img src="madara.png" alt="">
+                <h2>Uchicha madara</h2>
+                <p>Madara Uchiha Naruto olamidagi eng kuchli qahramonlardan biri. U Uchiha klanining asoschisi va
+                    Konohagakure yaratuvchilaridan biri. Sharingan va Rinnegan kuchlariga ega. U dunyoda tinchlikni
+                    hukmronlik orqali yaratmoqchi bo‘lgan. U kuchli strateg va jangchi sifatida tanilgan shinobi.
+                    tarixni o‘zgartirgan inson edi.</p>
+            </div>
+            <div class="sasukediv">
+                <img src="sasuke.png" alt="">
+                <h2>Sasuke uchiha</h2>
+                <p>Sasuke Uchiha Naruto olamidagi kuchli shinobi, Uchiha klanining so‘nggi vakillaridan biri. U
+                    Sharingan, Mangekyo Sharingan va Rinnegan kuchlariga ega bo‘ladi. Aka Itachi bilan bog‘liq fojia
+                    uning hayotini o‘zgartiradi. U qasos va haqiqat izlaydi, keyinchalik dunyoni himoya qiluvchi yolg‘iz
+                    sayohatchi va kuchli jangchiga aylanadi.</p>
+            </div>
+            <div class="sakuradiv">
+                <img src="sakura.png" alt="">
+                <h2>Sakura Haruno</h2>
+                <p>Sakura Haruno Naruto olamidagi shinobi, Team 7 a’zosi, Tsunade shogirdi, kuchli tibbiy ninja va
+                    jismoniy kuchga ega. U chakra nazorati mukammal, jangda kuchli zarbalar beradi, Sasukega sodiq,
+                    keyinchalik yetuk jangchi va tibbiy ustozga aylanadi. Juda mehnatkash va juda qat’iyatli qahramon.
+                </p>
+            </div>
+            <div class="kakashidiv">
+                <img src="kakashi.png" alt="">
+                <h2>Kakashi Hatake</h2>
+                <p>Kakashi Hatake Naruto olamidagi mashhur shinobi va Konohagakure qishlog‘ining 6-Hokagesi hisoblanadi.
+                    U Sharingan ko‘ziga ega “Copy Ninja” sifatida tanilgan. Jamoa 7 ustozidir. U aqlli, sovuqqon va
+                    tajribali jangchi. Ko‘plab texnikalarni nusxalab ishlatadi. Do‘stlariga sodiq, strategik fikrlashda
+                    juda kuchli ninja hisoblanadi. Jiriyaga o‘xshash ustoz sifatida hurmat qilingan.</p>
+            </div>
+
+        </main>
+
+        <footer>
+            <div>
+                <h4>Jodugarlar jangi</h4>
+
+                  <a href="https://www.youtube.com/watch?v=v9IkEnzHpIs" target="_blank">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="black"
+                        class="bi bi-youtube" viewBox="0 0 16 16">
+                        <path
+                            d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z" />
+                    </svg>
+                
+                  </a>
+
+            </div>
+
+
+            <ul>
+                <a href="https://www.youtube.com/watch?v=Xjvqb5Y0B9g" target="_blank">
+                    <li>Youtube</li>
+                </a>
+                <a href="" target="_blank">
+                    <li>Tik tok</li>
+                </a>
+                <a href="https://t.me/s/naruto_ANITIME?before=178" target="_blank">
+                    <li>Telegram</li>
+                </a>
+            </ul>
+
+        </footer>
+
+    </div>
+
+
+</body>
+
+</html>
